@@ -55,8 +55,9 @@ Accel settings with snapping off, loads them, and removes the sign-in entry.
 
 ## Download and use
 
-1. Download the zip from [Releases](../../releases) and extract it to a short
-   local folder, not OneDrive.
+1. Download
+   [DriftLab-windows-x64.zip](https://github.com/varnealt2-cloud/DriftLab/raw/main/download/DriftLab-windows-x64.zip)
+   and extract it to a short local folder, not OneDrive.
 2. Install [Raw Accel](https://github.com/RawAccelOfficial/rawaccel/releases)
    if you want to apply a fix. Use the classic release. DriftLab does not edit
    the GUI 2.0 settings format.
@@ -68,6 +69,9 @@ Accel settings with snapping off, loads them, and removes the sign-in entry.
 recovery and the first-run checklist.
 
 Runs are saved as CSV files in `DriftLab-data` next to the app.
+
+SHA-256 of `DriftLab.exe` in the zip:
+`8c799615adf1765c410cf70ef21492ea07edd004f9628f7508326717dc7a2e95`
 
 ## Status
 
