@@ -1,0 +1,14 @@
+# Build output
+*.obj
+DriftLab.exe
+/test
+/test_egg
+/test_model
+/test_rajson
+/*-san
+/*.exe
+
+# App data and test previews
+DriftLab-data/
+/*.svg
+__pycache__/

@@ -1,0 +1,49 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          pip install ziglang==0.13.0 unicorn==2.1.4 pefile==2024.8.26
+          mkdir -p "$HOME/bin"
+          printf '#!/bin/sh\nexec python -m ziglang "$@"\n' > "$HOME/bin/zig"
+          chmod +x "$HOME/bin/zig"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: sh build.sh
+
+      - name: Native tests
+        run: |
+          set -eu
+          for t in test test_egg test_model test_rajson; do
+            zig cc -std=c11 -O2 -Wall -Wextra src/$t.c -o ./$t -lm
+            ./$t
+            gcc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=undefined,address,float-cast-overflow -fno-sanitize-recover=all -no-pie src/$t.c -o ./$t-san -lm
+            ASAN_OPTIONS=detect_leaks=0 ./$t-san
+          done
+
+      - name: Emulator tests
+        run: |
+          set -eu
+          python src/test_pe.py
+          for b in second odd trailing network oversize missing disabled linked; do
+            DRIFTLAB_BOOT=$b python src/test_pe.py
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriftLab-windows-x64
+          path: DriftLab.exe

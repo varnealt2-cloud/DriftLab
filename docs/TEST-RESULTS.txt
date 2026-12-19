@@ -1,0 +1,127 @@
+DriftLab | 19 December 2026 | Linux host | synthetic and mocked tests
+No physical mouse, Windows desktop, registry or Raw Accel driver exercised.
+Zig 0.13.0, Python 3.12.16, gcc (Debian 14.2.0-19) 14.2.0
+8c799615adf1765c410cf70ef21492ea07edd004f9628f7508326717dc7a2e95  DriftLab.exe
+	DLL Name: KERNEL32.dll
+	DLL Name: USER32.dll
+	DLL Name: GDI32.dll
+	DLL Name: HID.DLL
+	DLL Name: SETUPAPI.dll
+	DLL Name: comdlg32.dll
+	DLL Name: CFGMGR32.dll
+	DLL Name: SHELL32.dll
+	DLL Name: ADVAPI32.dll
+Zig test
+Hz    Given(deg) Recovered  Fit  RMS before   Held-out rotated (%)
+ 125     -3       -3.0005   +3     3.0216     0.0022
+ 125     +4       +3.9994   -4     4.0272     0.0018
+ 250     -3       -3.0005   +3     3.0217     0.0020
+ 250     +4       +3.9994   -4     4.0274     0.0018
+ 500     -3       -3.0005   +3     3.0216     0.0018
+ 500     +4       +3.9994   -4     4.0274     0.0018
+1000     -3       -3.0005   +3     3.0216     0.0018
+1000     +4       +3.9994   -4     4.0274     0.0019
+2000     -3       -3.0005   +3     3.0216     0.0018
+2000     +4       +3.9994   -4     4.0274     0.0019
+4000     -3       -3.0005   +3     3.0216     0.0019
+4000     +4       +3.9994   -4     4.0274     0.0018
+8000     -3       -3.0005   +3     3.0216     0.0021
+8000     +4       +3.9994   -4     4.0274     0.0020
+175 angle/rate cases. Max absolute angle error 0.002294 degrees
+4% peak parabola: peak 4.0000, bend 2.9212, end error 0.0000, eligible 0
+Mixed tilt, noise and curve: 2.979 deg [2.905, 3.053], candidate -3, holdout 3.045 -> 0.693
+Variable-speed S path: bend 2.1214, signed bow -0.0000, peak 3.0000
+PASS - ideal, mixed, unstable direction/speed, holdout reversal, tiny bias, limits, comparisons, quality and overflow.
+GCC ASan + UBSan + float-cast-overflow test passed
+Zig test_egg
+OP1 8K v2      8000 Hz, 800 CPI, 1.0 mm, sync on, angle -3     ok
+Polling        all seven dividers                              ok
+Angle tuning   -127..+127                                      ok
+Lift-off       v2 table, glass mode                            ok
+OP1 8K (v1)    2 mm, snap on, ripple on, no angle tuning       ok
+EL1            8000 Hz, register LOD bytes                     ok
+Rejections     busy, stages, divider, CPI range, short, model  ok
+Framing        doubled header                                  ok
+Firmware       V1.07, V1.37, V1.24, V12.02, none               ok
+Live polling   snap to 125..8000, refuse in-between values     ok
+PASS - decoder
+GCC ASan + UBSan + float-cast-overflow test_egg passed
+Zig test_model
+arctan, arctan2, rotd vs libm: max error 4.44e-16 / 1.11e-16
+Fractional tilt -9.95..+9.90 deg, 7 rates: max phi error 0.0005 deg
+Raw Accel emulation (rotate + carry + truncate): residual after one fix 0.0006 deg
+Realistic hand: phi -2.83 [-3.36, -2.31], held-out gain 87%, shares rot 85% lr 0% stroke 14% curve 1%, fixable 1
+  after applying -2.83: phi -0.10 [-0.50, +0.29], path 2.86% -> 0.87%, settled 0
+Interval coverage over 400 simulated sessions: 97.0% (target 95%), mean bias +0.009 deg
+Pure arc: curve share 100%, rotation 0.0%, fixable 0
+Right +3, left -1: phi -1.00, mismatch share 80%, gain right +56% left -300%, fixable 0
+No real tilt (spread only): phi -0.14 [-0.49, +0.21], fixable 0, settled 0
+PASS - Y/X ratios 0.25 to 4 and independent 9001-angle comparison
+PASS - wide angles, flat-ended bow, tiny tilt, 125 Hz, grouped times, short strokes, block interval
+PASS - rotation model, Raw Accel emulation, decomposition, coverage
+GCC ASan + UBSan + float-cast-overflow test_model passed
+Zig test_rajson
+Parse          version, 2 profiles, 2 devices, escapes, unicode, exponents     ok
+Device lookup  own profile, case-insensitive, missing profile, default     ok
+Patch          6 values round-trip, bytes outside the number untouched     ok
+Format         -2.83, 3.0, 0.0, 4 decimals                                ok
+Rejections     11 malformed files refused, BOM and exponent accepted      ok
+PASS - distinct Unicode identities, defaults, duplicate fields and numeric bounds
+PASS - Raw Accel settings.json
+GCC ASan + UBSan + float-cast-overflow test_rajson passed
+PASS - start screen: auto-detects OP1 8K v2 (8000 Hz, 1600 DPI, sensor angle -3), read-only HID requests, app name only.
+PASS - test flow: focus loss and second device rejected, 24 swipes, plain-language result "tilts 4.18° down to the right", saved without a dialog.
+PASS - fix: download page, Find Raw Accel, -1.50 + atan(tan(-4.18)/1.25) = -4.85, snapping off, refused write left the file byte-exact, applied with no dialog, only two numbers changed, sign-in entry set, old script removed.
+PASS - check: Enter runs the check, level result, the fix already loads at sign-in, Done returns to start.
+PASS - health check: entry turned off in Task Manager and entry pointing to a moved Raw Accel are both detected on start and fixed by Repair.
+PASS - Raw Accel settings: stop and restart loading at sign-in; Undo kept the backup byte-exact, loaded all original settings except snapping and removed every registry entry.
+PASS - 144,000 reports at 8 kHz, exact signed counts in the CSV; the new sensor angle (-2) and the Raw Accel turn were read again at Start and logged.
+PASS - history: open a saved run, check against it, Start over clears it.
+PASS - x64 alignment, short record, different container, wrong report ID, snapping, sleep, removal and fast Start
+PASS - history validation, no reapply from history, manual reload, foreign Run, unknown approval, failed Undo and read-only folder
+PASS - unsafe paths, GUI preferences, Enter capture, stale preview, disabled default, Unicode path, long Run and writer timeout
+PASS - 64 paints at 100%, animation on, 77 pens released, mock widths
+PASS - startup second
+PASS - startup odd
+PASS - startup trailing
+PASS - startup network
+PASS - startup oversize
+PASS - startup missing
+PASS - startup disabled
+PASS - startup linked
+PASS - 64 paints at 100%, animation on, 77 pens released, Segoe UI widths
+PASS - 64 paints at 100%, animation off, 78 pens released, Segoe UI widths
+PASS - 64 paints at 125%, animation on, 77 pens released, Segoe UI widths
+PASS - 64 paints at 125%, animation off, 78 pens released, Segoe UI widths
+PASS - 64 paints at 150%, animation on, 77 pens released, Segoe UI widths
+PASS - 64 paints at 150%, animation off, 78 pens released, Segoe UI widths
+PASS - 64 paints at 200%, animation on, 77 pens released, Segoe UI widths
+PASS - 64 paints at 200%, animation off, 78 pens released, Segoe UI widths
+
+Segoe UI web metrics, SHA-256 of font inputs (not redistributed)
+4f7f4afe26e71fa9ca1dac4a43b557a554a46f53251d849f07ed08a04829d74b  regular.woff2
+d87d0a7a7fe2c36d1dc093bfe56e9b81b311988789dbd3b65abf811d551ef02f  semibold.woff2
+Layout checks use advances and estimated vertical bounds, without Windows rasterization.
+The startup checks exercise mock registry and file contents only.
+No assertion verifies actual driver readiness, USB scheduling or sign-in execution.
+
+Performance samples in ms, five alternating invocations per EXE, mocked calls
+The columns after paint name give total API calls and ExtCreatePen calls.
+The entry row gives the total API count. Capture includes saving.
+
+old
+entry 42 [216.8, 194.4, 234.5, 183.2, 227.4] median 216.8
+paint detected 158 0 [2.94, 2.64, 2.4, 2.31, 2.32] median 2.4
+paint test 161 4 [6.04, 3.3, 7.14, 3.11, 3.05] median 3.3
+paint result 2599 95 [53.42, 33.79, 38.42, 31.7, 49.76] median 38.42
+paint details 2635 95 [33.48, 33.06, 53.82, 32.96, 32.79] median 33.06
+paint fix 1030 142 [14.44, 12.86, 21.51, 21.07, 13.42] median 14.44
+capture + save [1142.3, 1155.4, 1337.1, 1235.6, 1400.2] median 1235.6
+new
+entry 41 [214.3, 179.6, 289.6, 297.3, 198.5] median 214.3
+paint detected 198 0 [3.26, 5.56, 3.22, 4.66, 3.44] median 3.44
+paint test 188 4 [3.87, 3.68, 4.57, 5.78, 3.59] median 3.87
+paint result 2282 3 [48.55, 33.56, 50.92, 30.92, 32.13] median 33.56
+paint details 2268 3 [32.56, 46.92, 47.22, 29.37, 35.59] median 35.59
+paint fix 543 4 [14.23, 15.11, 8.76, 8.46, 8.86] median 8.86
+capture + save [1241.0, 1348.8, 1650.6, 1056.4, 1312.8] median 1312.8

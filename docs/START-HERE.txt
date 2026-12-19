@@ -1,0 +1,21 @@
+DriftLab • Windows x64
+
+1. Extract the whole folder somewhere short and writable on a local drive.
+   Close games and mouse software. Open DriftLab.exe without elevation.
+
+2. Move just the mouse you want to check. Confirm the name. If snapping is
+   on, turn it off in the mouse software, close that software and press R.
+   The displayed DPI is stage 1 when available. Your active DPI may differ.
+
+3. Mark two spots a hand apart. Press Enter. For each of the 24 swipes,
+   hold Space, follow the direction and pace, stop, then let go.
+
+4. Read the result. A steady tilt may qualify for a turn. If you install
+   Raw Accel or change its settings, run a fresh test before applying.
+   Choose only your own trusted Raw Accel folder. Read the preview.
+
+5. After Apply, press Check. Repeat after restarting. Windows can delay or
+   skip a startup program. Use A on the start screen to manage or undo.
+
+This build passed simulated tests. Real Windows, the mouse and the driver
+still need the short checks in DriftLab-Guide.txt. No game is needed.

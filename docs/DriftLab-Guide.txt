@@ -1,0 +1,138 @@
+DriftLab • Windows x64
+
+What the result means
+
+DriftLab measures the movement Windows delivers during 24 sideways swipes.
+It can spot a steady tilt, a curve, different behavior in opposite directions
+and variation from one swipe to another. It cannot see your grip or tell you
+the physical cause. It does not measure a game's camera.
+
+A fixed turn may reduce a repeatable tilt. It cannot straighten a curve or
+make inconsistent swipes identical. A level result means the remaining
+measured drift was small in this run. A repeat test matters more than the
+last decimal. Leave games closed for these checks.
+
+Getting ready
+
+Extract the entire folder. Choose a short, writable, local folder outside
+OneDrive. Cloud files may be placeholders and the sync service may copy
+your local recordings. Close mouse utilities and Raw Accel's window after
+checking your settings. Leave your usual grip, sensitivity and DPI alone.
+
+Move only your test mouse over the start screen. If the name looks wrong,
+move it again and press R. A wired Endgame Gear OP1 8K v2 may report its
+stored rate, first DPI stage and sensor angle. The active DPI stage is
+unknown. If a read fails, check your mouse software separately. The 4K
+wireless family gets no settings requests. For other mice, keep moving
+briskly for a few seconds to estimate the rate. The estimate counts moving
+reports and can differ from the USB polling rate.
+
+Turn off angle snapping in your mouse's own software before measuring.
+DriftLab never saves anything to the mouse. It sends only the load and
+firmware queries on supported wired models.
+
+Taking the test
+
+Mark two spots a hand apart. Press Enter. Hold Space or Enter, swipe once,
+stop, then release the key. Reposition with the key up. The direction can
+repeat. Follow the words even if Windows animations are off. Aim for about
+a second on slow swipes. Fast swipes should still be long enough to record.
+At 125 Hz try a smooth quarter-second pass instead of a very short flick.
+
+If another mouse moves, the window loses focus, or a swipe has too little
+data, repeat that swipe. Backspace removes the last accepted swipe. After
+an unplug or sleep, start over. Esc goes back or cancels a test.
+
+The result screen shows the average in green and individual paths behind
+it. Left moves are turned around for comparison. The graph can shrink for
+large excursions. Details (D) shows the estimated correction, a statistical
+range, average height error, bend and the change in squared error on fresh
+swipes. Negative reduction means worse. The four pattern percentages help
+describe the swipes. They do not promise how much a turn will remove.
+Press T in Details for tips. Esc returns to the preceding screen.
+
+Using Raw Accel
+
+Measuring needs no driver installation. The optional fix requires classic
+Raw Accel. Use only https://github.com/RawAccelOfficial/rawaccel/releases/latest
+and follow the release instructions, including its own prerequisites and
+restart. DriftLab does not install, sign, verify or update that driver.
+No one can guarantee how an anti-cheat system will treat third-party software.
+Check the rules that apply to you and close DriftLab before playing.
+
+Open classic Raw Accel, check the profile this mouse uses and make sure the
+settings you want are loaded. Close its window. If you changed anything,
+run a new test. A profile on disk can differ from the live driver settings.
+For the cleanest measurement, start with snapping off in every profile and
+no separate horizontal and vertical acceleration.
+
+On a qualifying result, choose Fix it. Find Raw Accel opens a file picker.
+Select settings.json beside your trusted writer.exe. A saved link lets the
+app check startup status. Each time you reopen DriftLab you must select the
+file yourself before it can run that program. GUI 2.0 preferences alone
+cannot be used. Do not select files from someone else's archive.
+
+Check the profile and both angles. A shared profile affects other mice too.
+Apply changes its rotation in steps of 0.01 degree and clears its snapping
+if needed. Other profiles must have snapping off. It saves an original copy
+beside settings.json, runs writer.exe and requests loading at sign-in.
+Allow the preview to appear before pressing Enter. If writer shows an error,
+read and close it. A normal refusal triggers a rollback. On a timeout, close
+writer if it is still open and reopen DriftLab to inspect the file or undo.
+If rollback failed, keep the backup and check the files before continuing.
+
+Check repeats the 24 swipes. Repeat once more on another day if possible.
+If it gets worse, undo. A saved result can be compared but cannot be applied.
+
+Sign-in and recovery
+
+Press A on the start screen for Raw Accel settings. If prompted, select the
+trusted file again. S changes loading at sign-in or repairs a moved or
+disabled entry. L runs the current settings once. Use L if the driver was
+not ready at sign-in. Check that snapping is off first. The writer can show
+a message and has no automatic retry. Status describes the startup entry
+only. Verify the actual effect after a restart.
+
+Press U for Undo. Undo restores every original setting except angle snapping, which stays at zero in every profile, loads the restored settings immediately, removes the sign-in entry and leaves settings.json.driftlab-original untouched.
+
+If you made unrelated edits after Apply, Undo also replaces those edits.
+DriftLab keeps a safety copy in DriftLab-data when the current settings
+differ from the original. The first original remains the reference for
+future Undo operations. Keep the original file together with its backup.
+Never load the backup directly if it contains nonzero snapping.
+
+If sign-in cleanup fails, open Task Manager, go to Startup and disable
+DriftLab Raw Accel. Check the folder in DriftLab, then retry Undo. Keep
+the program folder until you have confirmed that the entry is gone.
+
+Other controls and files
+
+H opens History. Up and Down select a run. Enter opens it. C selects a
+comparison and O clears it on the start screen. Use the same mouse, marks
+and settings. M cycles the optional test labels. Straight guide is for
+observation only. These labels do not change the mouse.
+
+Each completed run attempts to save a movement CSV, a text summary and a
+DL1 history file under DriftLab-data. Times describe delivery batches.
+Only movement during accepted swipes goes into the CSV. This folder can
+also hold a link, recovery copies and old startup data. Keep it private.
+DriftLab sends no telemetry. Its download link opens the default browser.
+Use Undo before removing DriftLab. Removing DriftLab does not uninstall
+Raw Accel.
+
+First real-PC check
+
+[ ] With games closed, verify the mouse name, stored rate and sensor angle
+    against the mouse utility. Close it and press R. Check the stage label.
+[ ] Check the text at your Windows scale. Try Enter, Esc, Space and Backspace.
+    Turn animations off and check that the written instructions still work.
+[ ] Release Space after switching away. The swipe should be rejected.
+    Unplug only while idle between swipes and confirm the test resets.
+[ ] Repeat the same marked distance at 8 kHz and a lower rate if available.
+    Compare spans and pauses in the summaries. Investigate big differences
+    before applying. This cannot establish that every USB poll arrived.
+[ ] If a turn is offered, note the original angle. Apply, confirm that the
+    backup exists and run Check. Verify snapping remains off.
+[ ] Restart, sign in, wait for startup apps, then repeat the check. Try
+    Repair only if needed. Finish by testing Undo and checking the angle,
+    snapping and startup list. Reapply only after a new test.
